@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأسواق العشرة | Ten Markets – اطلب عبر واتساب</title>
+<meta name="description" content="الأسواق العشرة – سوبرماركت ومتجر متعدد الأقسام، اليرموك، الشارقة، مقابل الواحة مول. معظم المنتجات من 1 إلى 10 دراهم. اطلب مباشرة عبر واتساب.">
+<meta name="theme-color" content="#E4252D">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#FFFFFF; --soft:#FFF5F5; --card:#FFFFFF; --line:#F3DCDC; --ink:#231416; --muted:#7D6466;
+  --red:#E4252D; --red-d:#C21A22; --pill:#FDECEC; --pill-line:#F6CFCF; --green:#25A85A; --green-d:#1E8C4A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:calc(86px + env(safe-area-inset-top,0px))}
+body{font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.hide{display:none!important}
+
+/* header */
+.top{background:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 10px;text-align:center}
+.top img{height:74px;width:auto;margin:0 auto;object-fit:contain}
+.hero{background:var(--red);color:#fff;padding:12px 16px 14px;text-align:center}
+.hero h1{font-size:19px;font-weight:900;line-height:1.4}
+.hero p{font-size:13px;font-weight:700;opacity:.95}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:9px}
+.badges span{background:#fff;color:var(--red);font-size:12.5px;font-weight:900;border-radius:999px;padding:4px 12px}
+.quick{display:flex;gap:8px;max-width:980px;margin:12px auto 0;padding:0 14px}
+.quick a{flex:1;text-align:center;font-size:13.5px;font-weight:900;text-decoration:none;border-radius:12px;padding:9px 6px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.quick a.w{background:var(--green);border-color:var(--green);color:#fff}
+
+/* sticky tabs */
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1.5px solid var(--line);
+  padding:12px 0;padding-top:calc(12px + env(safe-area-inset-top,0px));margin-top:12px}
+.bar-in{display:flex;align-items:center;gap:10px;padding:0 14px;max-width:980px;margin:0 auto}
+.tabs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:15px;
+  padding:9px 18px;border-radius:999px;white-space:nowrap}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.sbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center}
+.sbtn svg{width:22px;height:22px}
+.search{display:none;padding:10px 14px 0;max-width:980px;margin:0 auto}
+.search.show{display:block}
+.search input{width:100%;font:inherit;font-size:16px;font-weight:700;padding:11px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none}
+.search input:focus{border-color:var(--red)}
+
+/* sections */
+main{max-width:980px;margin:0 auto;padding:6px 14px 30px}
+.sec{padding-top:22px}
+.sec-h{display:flex;align-items:center;gap:14px;margin:4px 4px 16px}
+.sec-h h2{font-size:25px;font-weight:900;white-space:nowrap}
+.sec-h i{flex:1;height:3px;border-radius:3px;background:linear-gradient(to left,var(--red),rgba(228,37,45,0))}
+.note{font-size:13px;font-weight:700;color:var(--muted);margin:-8px 6px 14px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.card .ph{aspect-ratio:5/4;background:var(--soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.off{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-size:12.5px;font-weight:900;border-radius:999px;padding:2px 10px}
+.card .bd{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:15.5px;font-weight:900;line-height:1.45}
+.en{font-size:11px;font-weight:700;color:var(--muted);direction:ltr;text-align:right;margin-bottom:8px;line-height:1.4}
+.prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:10px}
+.price{border:1.5px solid var(--pill-line);background:var(--pill);border-radius:12px;padding:3px 9px;font-size:16px;font-weight:900;color:var(--red-d);display:inline-flex;align-items:baseline;gap:4px}
+.price small{font-size:11.5px;font-weight:800;color:var(--ink)}
+.was{font-size:13px;color:var(--muted);font-weight:700;text-decoration:line-through}
+.acts{display:flex;gap:8px;margin-top:auto}
+.add{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--red);color:#fff;border:0;border-radius:14px;
+  font-size:15.5px;font-weight:900;padding:9px 6px}
+.add:active{background:var(--red-d)}
+.add svg{width:20px;height:20px}
+.step{flex:1;display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--red);border-radius:14px;overflow:hidden;background:var(--pill)}
+.step button{width:40px;height:40px;border:0;background:var(--red);color:#fff;font-size:22px;font-weight:900}
+.step span{font-size:16px;font-weight:900;color:var(--red-d)}
+.call{flex:none;width:44px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-decoration:none}
+.call svg{width:19px;height:19px}
+
+.empty{display:none;text-align:center;font-weight:800;color:var(--muted);padding:40px 10px}
+.loyal{max-width:980px;margin:18px auto 0;padding:0 14px}
+.loyal div{background:var(--red);color:#fff;border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px}
+.loyal b{font-size:26px;font-weight:900;white-space:nowrap}
+.loyal p{font-size:14px;font-weight:800;line-height:1.6}
+footer{text-align:center;padding:26px 16px 20px;font-size:14px;font-weight:700;color:var(--muted);line-height:1.9}
+footer img{height:46px;width:auto;margin:0 auto 8px}
+footer a{color:var(--red);text-decoration:none;font-weight:800}
+
+/* cart bar */
+.cbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;max-width:560px;margin:0 auto;
+  background:var(--green);color:#fff;border:0;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 10px 28px rgba(35,20,22,.28);font-size:16px;font-weight:900;width:auto}
+.cbar .cnt{background:#fff;color:var(--green-d);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:15px;padding:0 7px}
+.cbar .tot{margin-inline-start:auto;font-size:15px}
+.cbar svg{width:22px;height:22px;fill:#fff}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(35,20,22,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:640px){.ov{align-items:center}.sh{border-radius:24px}}
+.sh-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sh-top h3{font-size:20px;font-weight:900}
+.sh-x{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:900;color:var(--ink)}
+.ci{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1.5px solid var(--line)}
+.ci img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}
+.ci .nm{flex:1;min-width:0}
+.ci h4{font-size:14.5px;font-weight:900;line-height:1.4}
+.ci p{font-size:13px;font-weight:800;color:var(--red-d)}
+.ci .step{flex:none;width:112px}
+.ci .step button{width:34px;height:34px;font-size:19px}
+.sum{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px;margin-top:4px;font-size:18px;font-weight:900}
+.lbl{display:block;font-size:14px;font-weight:900;margin:14px 0 7px}
+.types{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.types button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;font-size:14px;font-weight:900;color:var(--ink);line-height:1.5}
+.types button b{display:block;font-size:22px}
+.types button.on{border-color:var(--red);background:var(--pill);box-shadow:inset 0 0 0 1.5px var(--red)}
+.sh input,.sh select,.sh textarea{width:100%;font:inherit;font-size:15px;font-weight:700;padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+.sh input:focus,.sh select:focus,.sh textarea:focus{border-color:var(--red)}
+.sh textarea{min-height:58px;resize:vertical}
+.loc{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--red);background:#fff;color:var(--red);border-radius:14px;padding:11px;font-size:15px;font-weight:900}
+.loc.ok{border-style:solid;background:#EEF8F2;border-color:var(--green);color:var(--green-d)}
+.tip{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:6px;line-height:1.7}
+.send{width:100%;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:16px;font-size:18px;font-weight:900;padding:13px}
+.send svg{width:24px;height:24px;fill:#fff}
+.clear{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-size:13px;font-weight:800;text-decoration:underline}
+.err2{color:#C0392B;font-size:13px;font-weight:800;margin-top:8px;min-height:18px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tabs{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top"><img src="img/logo-ar.png" alt="الأسواق العشرة – Ten Markets" width="1200" height="400"></div>
+<header class="hero">
+  <h1>الأسواق العشرة · سوبرماركت ومتجر متعدد الأقسام</h1>
+  <p>اليرموك، الشارقة – مقابل الواحة مول</p>
+  <div class="badges"><span>معظم المنتجات من 1 إلى 10 دراهم</span><span>1 درهم = 2 نقطة</span></div>
+</header>
+<div class="quick">
+  <a class="w" id="qWa" href="#" target="_blank" rel="noopener">واتساب</a>
+  <a id="qCall" href="#">اتصال</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Ten+Markets+Yarmook+Sharjah" target="_blank" rel="noopener">📍 موقعنا</a>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <nav class="tabs" id="tabs"></nav>
+    <button class="sbtn" id="sbtn" aria-label="بحث">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#231416" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    </button>
+  </div>
+  <div class="search" id="search"><input id="q" type="search" placeholder="ابحث عن منتج… (عربي أو English)" autocomplete="off"></div>
+</div>
+
+<main id="menu"></main>
+<p class="empty" id="empty">ما لقينا منتج بهذا الاسم</p>
+
+<section class="loyal"><div><b>1 = 2</b><p>انضم لنادي الولاء: كل 1 درهم تشتري فيه = 2 نقطة. اسأل عن البطاقة عند الكاشير.</p></div></section>
+
+<footer>
+  <img src="img/logo-en.png" alt="Ten Markets" width="1200" height="400">
+  للطلب والاستفسار<br>
+  واتساب: <a href="#" id="fWa" dir="ltr">050 353 8704</a> · هاتف: <a href="tel:065565146" dir="ltr">06 556 5146</a><br>
+  اليرموك، الشارقة – مقابل الواحة مول<br>
+  <small>الأسعار والعروض حسب المتوفر في المحل وقد تتغير.</small>
+</footer>
+
+<!-- شريط السلة -->
+<button class="cbar hide" id="cbar" aria-label="عرض السلة">
+  <span class="cnt" id="cCnt">0</span><span>عرض السلة وإرسال الطلب</span><span class="tot" id="cTot"></span>
+</button>
+
+<!-- نافذة السلة -->
+<div class="ov hide" id="ov">
+  <div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="sh-top"><h3 id="shT">🛒 سلة الطلب</h3><button class="sh-x" id="oX" aria-label="إغلاق">✕</button></div>
+    <div id="cList"></div>
+    <div class="sum"><span>المجموع التقريبي</span><span id="cSum"></span></div>
+    <span class="lbl">نوع الطلب</span>
+    <div class="types" id="types">
+      <button type="button" data-t="delivery"><b>🚚</b>توصيل</button>
+      <button type="button" data-t="pickup"><b>🛍️</b>استلام من المحل</button>
+    </div>
+    <div id="fPickup" class="hide">
+      <label class="lbl" for="pTime">وقت الاستلام</label>
+      <select id="pTime"><option>بأقرب وقت</option><option>بعد 30 دقيقة</option><option>بعد ساعة</option><option>بعد ساعتين</option></select>
+    </div>
+    <div id="fLoc">
+      <span class="lbl">موقع التوصيل</span>
+      <button type="button" class="loc" id="locBtn">📍 مشاركة موقعي</button>
+      <p class="tip">نستخدم موقعك عشان يوصل المندوب للمكان الصحيح.</p>
+      <label class="lbl" for="dAddr">تفاصيل العنوان</label>
+      <input id="dAddr" placeholder="المنطقة، الشارع، رقم البناية والشقة">
+    </div>
+    <label class="lbl" for="cName">الاسم</label>
+    <input id="cName" autocomplete="name" placeholder="اسمك">
+    <label class="lbl" for="cPay">طريقة الدفع</label>
+    <select id="cPay"><option>كاش عند الاستلام</option><option>بطاقة عند الاستلام</option></select>
+    <label class="lbl" for="cNote">ملاحظات (اختياري)</label>
+    <textarea id="cNote" placeholder="مثال: الطماطم تكون حمراء، الدجاج مقطع…"></textarea>
+    <p class="err2" id="oErr"></p>
+    <button class="send" id="oSend"></button>
+    <button class="clear" id="cClear">تفريغ السلة</button>
+  </div>
+</div>
+
+<script>/* ===================== إعدادات الأسواق العشرة =====================
+   WHATSAPP: بدون صفر البداية ومع مفتاح الدولة 971
+   CALL: رقم الاتصال كما يُكتب في الجوال
+   ===================================================================== */
+window.CONFIG = { WHATSAPP:"971503538704", CALL:"065565146" };
+</script>
+<script>/* ===================== المنتجات =====================
+   n: الاسم بالعربي · e: الاسم بالإنجليزي · p: السعر الحالي · old: السعر قبل العرض
+   u: الوحدة (كيلو، حبة، علبة…) · img: اسم الصورة في مجلد img
+   ===================================================== */
+window.MENU = [
+ {id:"veg", t:"خضار وفواكه", items:[
+  {n:"خيار", e:"Cucumber", p:2.25, old:4, u:"كيلو", img:"cucumber"},
+  {n:"بطاطس", e:"Potato", p:2.25, old:6, u:"كيلو", img:"potato"},
+  {n:"طماطم", e:"Tomato", p:2.99, old:6, u:"كيلو", img:"tomato"},
+  {n:"بصل", e:"Onion", p:2.75, old:6.5, u:"كيلو", img:"onion"},
+  {n:"بطيخ", e:"Watermelon", p:2.49, old:5, u:"كيلو", img:"watermelon"},
+  {n:"كوسة", e:"Koosa", p:7.99, old:11, u:"كيلو", img:"koosa"},
+  {n:"قرع عسلي", e:"Butternut", p:5.99, old:9, u:"كيلو", img:"butternut"},
+  {n:"عنب أخضر", e:"Grapes Green", p:7.99, old:11, u:"كيلو", img:"grapes"},
+  {n:"تفاح أحمر", e:"Apple Red", p:5.49, old:9, u:"كيلو", img:"apple"},
+  {n:"ساندرا", e:"Sandra", p:7.99, old:11, u:"علبة", img:"sandra"},
+ ]},
+ {id:"fish", t:"الأسماك", items:[
+  {n:"نيسر", e:"Naisar", p:4.49, old:9, u:"كيلو", img:"naisar"},
+  {n:"سردين", e:"Sardine", p:7.99, old:12, u:"كيلو", img:"sardine"},
+  {n:"بلطي", e:"Tilapia", p:8.99, old:12, u:"كيلو", img:"tilapia"},
+  {n:"وارا", e:"Wara", p:6.99, old:11, u:"كيلو", img:"wara"},
+  {n:"مكرونة", e:"Macarona", p:7.99, old:13, u:"كيلو", img:"macarona"},
+  {n:"نقرور", e:"Nagroor", p:10.99, old:14, u:"كيلو", img:"nagroor"},
+ ]},
+ {id:"meat", t:"اللحوم والدجاج", items:[
+  {n:"ربع دجاج (فخذ)", e:"Chicken Leg Quarter", p:10.99, old:15, u:"كيلو", img:"leg-quarter"},
+  {n:"دبابيس دجاج", e:"Chicken Drumstick", p:10.99, old:14, u:"كيلو", img:"drumstick"},
+  {n:"صدر دجاج", e:"Chicken Breast 400g", p:5.99, old:9, u:"400 غ", img:"chicken-breast"},
+  {n:"عظم دجاج", e:"Chicken Bone", p:4.99, old:9, u:"كيلو", img:"chicken-bone"},
+  {n:"كوارع بقر", e:"Beef Paya", p:12.99, old:16, u:"كيلو", img:"beef-paya"},
+  {n:"كلاوي بقر", e:"Beef Kidney", p:10.49, old:14, u:"كيلو", img:"beef-kidney"},
+  {n:"لحم بقر هندي توب سايد", e:"Indian Beef Topside", p:24.99, old:30, u:"كيلو", img:"beef-topside"},
+  {n:"لحم بقر باكستاني بدون عظم", e:"Fresh Pak Beef Boneless", p:35.49, old:40, u:"كيلو", img:"beef-boneless"},
+  {n:"لحم بقر باكستاني بالعظم", e:"Pak Beef With Bone", p:25.99, old:29, u:"كيلو", img:"beef-bone"},
+ ]},
+ {id:"grocery", t:"المواد الغذائية", items:[
+  {n:"تونة جولد فالي 3×185غ", e:"Gold Valley Tuna Flakes", p:6.99, old:10, u:"سيت", img:"tuna"},
+  {n:"نورين حمص / فول / ذرة 3×400غ", e:"Nureen Chickpeas, Foul, Corn", p:5.75, old:10, u:"سيت", img:"chickpeas"},
+  {n:"فول مدمس كاليفورنيا جاردن 450غ", e:"California Garden Fava Beans", p:1.49, old:3, u:"حبة", img:"fava"},
+  {n:"معكرونة نورين 4×400غ", e:"Nureen Pasta", p:6.99, old:10, u:"سيت", img:"pasta"},
+  {n:"عسل نوبل فودز 1 كيلو", e:"Noble Foods Honey 1kg", p:6.99, old:10, u:"حبة", img:"honey"},
+  {n:"زيت زيتون الساحة 500 مل", e:"Al Sahaa Virgin Olive Oil", p:5.49, old:9, u:"حبة", img:"olive-oil"},
+  {n:"زيت دوار الشمس سندباد 1.5 لتر", e:"Sindbad Sunflower Oil", p:9.49, old:13, u:"حبة", img:"sun-oil"},
+  {n:"حليب مبخر جينار 170غ", e:"Cinar Evaporated Milk", p:1.75, old:3, u:"حبة", img:"evap-milk"},
+  {n:"ويفر كينجسي شوكولاتة 24 حبة", e:"Kingsy Chocolate Wafers", p:7.99, old:14, u:"سيت", img:"wafers"},
+  {n:"كيك بيك تايم 6×37غ", e:"Bake Time Cake Slices", p:4.49, old:8, u:"سيت", img:"cake"},
+  {n:"شوكولاتة كنافة شوكو بالاس 100غ", e:"Choco Palace Kunafa Chocolate", p:0.99, old:11, u:"حبة", img:"kunafa-choco"},
+ ]},
+ {id:"frozen", t:"المجمدات", items:[
+  {n:"أجنحة دجاج ساديا 900غ", e:"Sadia Chicken Wings", p:7.99, old:12, u:"حبة", img:"wings"},
+  {n:"سمان مجمد 600غ", e:"Frozen Quail", p:17.99, old:22, u:"حبة", img:"quail"},
+  {n:"دجاج كامل عروسة 1.2 كيلو", e:"Urussa Frozen Chicken", p:17.49, old:25, u:"حبة", img:"frozen-chicken"},
+  {n:"بطاطس مستر جون 2.5 كيلو", e:"Mr John French Fries", p:12.99, old:19, u:"حبة", img:"fries"},
+  {n:"نقانق دجاج بيرديكس 340غ", e:"Perdix Chicken Franks", p:2.99, old:5, u:"حبة", img:"franks"},
+ ]},
+ {id:"nuts", t:"المكسرات والتمور", items:[
+  {n:"لوز 500غ", e:"Almond Plain", p:20.50, old:24, u:"حبة", img:"almond"},
+  {n:"مكسرات مشكلة محمصة 500غ", e:"Sonas Mixed Nuts Roasted", p:18.50, old:21, u:"حبة", img:"mixed-nuts"},
+  {n:"فستق محمص 500غ", e:"Pistachio Roasted Ahmed Agai", p:27.99, old:32, u:"حبة", img:"pistachio"},
+  {n:"كاجو 500غ", e:"Cashewnut Plain", p:18.99, old:23, u:"حبة", img:"cashew"},
+  {n:"تمر مبروم 500غ", e:"Dates Mabroom Medium", p:14.99, old:19, u:"حبة", img:"dates"},
+  {n:"تين أفغاني 500غ", e:"Fig Rope Afghani", p:12.99, old:20, u:"حبة", img:"fig"},
+  {n:"ماش 500غ", e:"Moong Whole", p:3.75, old:5, u:"حبة", img:"moong"},
+  {n:"لوبيا 500غ", e:"Black Eye Beans", p:3.75, old:5, u:"حبة", img:"black-eye"},
+ ]},
+ {id:"watches", t:"الساعات", items:[
+  {n:"ساعة بينمي ضد الماء", e:"Binmi Water Proof Watch", p:19.99, old:30, u:"حبة", img:"w-binmi"},
+  {n:"ساعة DC", e:"DC Watch", p:9.99, old:20, u:"حبة", img:"w-dc"},
+  {n:"ساعة باترول", e:"Patrol Watch", p:89.99, old:125, u:"حبة", img:"w-patrol"},
+  {n:"ساعة رويابن", e:"Royabin Watch", p:99.99, old:130, u:"حبة", img:"w-royabin"},
+  {n:"ساعتين سميكر (زوج)", e:"Smaker Watch Per Pair", p:149.99, old:198, u:"زوج", img:"w-smaker-pair"},
+  {n:"ساعتين سميكر أسود (زوج)", e:"Smaker Watch Per Pair", p:79.99, old:90, u:"زوج", img:"w-smaker-pair2"},
+  {n:"ساعة سميكر كرونو", e:"Smaker Watch", p:29.99, old:35, u:"حبة", img:"w-smaker1"},
+  {n:"ساعة سميكر مربعة", e:"Smaker Watch", p:33.99, old:39, u:"حبة", img:"w-smaker2"},
+ ]},
+];
+</script>
+<script>
+const {WHATSAPP,CALL}=CONFIG;
+const ICON_WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+const ICON_CALL='<svg viewBox="0 0 24 24" fill="none" stroke="#231416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+const ICON_CART='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>(Math.round(v*100)/100).toFixed(2);
+const imgUrl=v=>v?(/[\/.]/.test(v)?v:'img/'+v+'.jpg'):'img/icon.png';
+
+const waLink=t=>`https://wa.me/${WHATSAPP}${t?`?text=${encodeURIComponent(t)}`:''}`;
+$('qWa').href=$('fWa').href=waLink('السلام عليكم، عندي استفسار');
+$('qCall').href='tel:'+CALL;
+
+/* ===== عرض المنتجات ===== */
+const ITEMS={};
+const menuEl=$('menu'), tabsEl=$('tabs');
+MENU.forEach(sec=>sec.items.forEach((it,i)=>{it.k=sec.id+'-'+i;ITEMS[it.k]=it}));
+function ctrl(it){
+  const q=cart[it.k]||0;
+  return q?`<div class="step"><button type="button" data-a="plus" data-k="${it.k}" aria-label="زيادة">+</button><span>${q}</span><button type="button" data-a="minus" data-k="${it.k}" aria-label="نقص">−</button></div>`
+          :`<button type="button" class="add" data-a="plus" data-k="${it.k}">${ICON_CART}<span>أضف</span></button>`;
+}
+function render(){
+  menuEl.innerHTML=MENU.map(sec=>`<section class="sec" id="${sec.id}"><div class="sec-h"><h2>${esc(sec.t)}</h2><i></i></div>
+    ${sec.note?`<p class="note">${esc(sec.note)}</p>`:''}<div class="grid">${sec.items.map(it=>{
+      const pct=it.old?Math.round((1-it.p/it.old)*100):0;
+      return `<article class="card" data-name="${esc(it.n+' '+(it.e||''))}">${pct>=5?`<span class="off">خصم ${pct}%</span>`:''}
+        <div class="ph"><img src="${esc(imgUrl(it.img))}" alt="${esc(it.n)}" loading="lazy" width="560" height="448"></div>
+        <div class="bd"><h3>${esc(it.n)}</h3><p class="en">${esc(it.e||'')}</p>
+        <div class="prices"><span class="price">${money(it.p)} <small>درهم${it.u?' / '+esc(it.u):''}</small></span>${it.old?`<span class="was">${money(it.old)}</span>`:''}</div>
+        <div class="acts" id="a-${it.k}">${ctrl(it)}</div></div></article>`}).join('')}</div></section>`).join('');
+  tabsEl.innerHTML=MENU.map((s,i)=>`<button class="tab${i?'':' on'}" data-id="${s.id}">${esc(s.t)}</button>`).join('');
+  document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+}
+
+/* ===== السلة ===== */
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('tm_cart')||'{}')}catch(e){}
+for(const k in cart) if(!ITEMS[k]) delete cart[k];
+function setQty(k,q){
+  q=Math.max(0,Math.min(99,q)); if(q) cart[k]=q; else delete cart[k];
+  try{localStorage.setItem('tm_cart',JSON.stringify(cart))}catch(e){}
+  const box=$('a-'+k); if(box) box.firstElementChild.outerHTML=ctrl(ITEMS[k]);
+  drawBar(); if(!$('ov').classList.contains('hide')) drawCart();
+}
+const cartKeys=()=>Object.keys(cart);
+const total=()=>cartKeys().reduce((s,k)=>s+ITEMS[k].p*cart[k],0);
+function drawBar(){
+  const n=cartKeys().reduce((s,k)=>s+cart[k],0);
+  $('cbar').classList.toggle('hide',!n); $('cCnt').textContent=n; $('cTot').textContent=money(total())+' درهم';
+}
+function drawCart(){
+  const ks=cartKeys();
+  if(!ks.length){closeOv();return}
+  $('cList').innerHTML=ks.map(k=>{const it=ITEMS[k];return `<div class="ci"><img src="${esc(imgUrl(it.img))}" alt="">
+    <div class="nm"><h4>${esc(it.n)}</h4><p>${cart[k]} × ${money(it.p)} = ${money(it.p*cart[k])} درهم</p></div>
+    <div class="step"><button type="button" data-a="plus" data-k="${k}" aria-label="زيادة">+</button><span>${cart[k]}</span><button type="button" data-a="minus" data-k="${k}" aria-label="نقص">−</button></div></div>`}).join('');
+  $('cSum').textContent=money(total())+' درهم';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'); if(!b) return;
+  const k=b.dataset.k; setQty(k,(cart[k]||0)+(b.dataset.a==='plus'?1:-1));
+});
+
+/* ===== إرسال الطلب ===== */
+let otype='delivery', myLoc=null;
+const TYPES={delivery:'🚚 توصيل',pickup:'🛍️ استلام من المحل'};
+function setType(t){otype=t;
+  $('types').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('fPickup').classList.toggle('hide',t!=='pickup'); $('fLoc').classList.toggle('hide',t!=='delivery');
+  $('oSend').innerHTML=ICON_WA+'<span>أرسل الطلب عبر واتساب</span>';
+}
+function openOv(){ $('oErr').textContent='';
+  try{$('cName').value=localStorage.getItem('tm_name')||'';$('dAddr').value=localStorage.getItem('tm_addr')||''}catch(e){}
+  setType(otype); drawCart(); $('ov').classList.remove('hide'); }
+const closeOv=()=>$('ov').classList.add('hide');
+$('cbar').onclick=openOv; $('oX').onclick=closeOv;
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+$('types').onclick=e=>{const b=e.target.closest('button');if(b)setType(b.dataset.t)};
+$('cClear').onclick=()=>{if(confirm('تفريغ السلة؟')){cartKeys().forEach(k=>setQty(k,0))}};
+$('locBtn').onclick=()=>{
+  if(!navigator.geolocation){$('oErr').textContent='جهازك ما يدعم تحديد الموقع';return}
+  $('locBtn').textContent='جاري تحديد موقعك…';$('oErr').textContent='';
+  navigator.geolocation.getCurrentPosition(p=>{myLoc={lat:p.coords.latitude,lng:p.coords.longitude};$('locBtn').classList.add('ok');$('locBtn').textContent='✓ تم تحديد موقعك'},
+    err=>{$('locBtn').classList.remove('ok');$('locBtn').textContent='📍 مشاركة موقعي';
+      $('oErr').textContent=err.code===1?'لازم تسمح للمتصفح بالوصول لموقعك من الإعدادات':'ما قدرنا نحدد موقعك، اكتب العنوان بالتفصيل'},
+    {enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+};
+$('oSend').onclick=()=>{
+  const name=$('cName').value.trim(), addr=$('dAddr').value.trim(), note=$('cNote').value.trim();
+  if(!name){$('oErr').textContent='اكتب اسمك لو سمحت';return}
+  if(otype==='delivery'&&!myLoc&&!addr){$('oErr').textContent='للتوصيل شارك موقعك أو اكتب العنوان';return}
+  try{localStorage.setItem('tm_name',name);if(addr)localStorage.setItem('tm_addr',addr)}catch(e){}
+  let m=`السلام عليكم، طلب جديد من موقع الأسواق العشرة 🛒\n\n${TYPES[otype]}\n`;
+  cartKeys().forEach((k,i)=>{const it=ITEMS[k];m+=`\n${i+1}. ${it.n} — ${cart[k]} ${it.u||''} × ${money(it.p)} = ${money(it.p*cart[k])} درهم`});
+  m+=`\n\n💰 المجموع التقريبي: ${money(total())} درهم\n💳 الدفع: ${$('cPay').value}\n👤 الاسم: ${name}`;
+  if(otype==='pickup') m+=`\n⏰ وقت الاستلام: ${$('pTime').value}`;
+  if(otype==='delivery'){ if(myLoc) m+=`\n📍 الموقع: https://maps.google.com/?q=${myLoc.lat.toFixed(6)},${myLoc.lng.toFixed(6)}`; if(addr) m+=`\n🏠 العنوان: ${addr}`; }
+  if(note) m+=`\n📝 ملاحظات: ${note}`;
+  window.open(waLink(m),'_blank');
+};
+
+/* ===== التبويبات والبحث ===== */
+tabsEl.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+  $(t.dataset.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+const setOn=id=>tabsEl.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.id===id;if(on&&!t.classList.contains('on'))t.scrollIntoView({inline:'center',block:'nearest'});t.classList.toggle('on',on)});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)setOn(en.target.id)}),{rootMargin:'-120px 0px -70% 0px'});
+const sb=$('search'),q=$('q'),empty=$('empty');
+$('sbtn').onclick=()=>{sb.classList.toggle('show');if(sb.classList.contains('show'))q.focus();else{q.value='';filter('')}};
+const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+function filter(v){v=norm(v.trim());let any=false;
+  document.querySelectorAll('.sec').forEach(sec=>{let c=0;
+    sec.querySelectorAll('[data-name]').forEach(el=>{const ok=!v||norm(el.dataset.name).includes(v);el.style.display=ok?'':'none';if(ok)c++;});
+    sec.style.display=c?'':'none';if(c)any=true;});
+  empty.style.display=any?'none':'block';}
+q.addEventListener('input',()=>{filter(q.value);window.scrollTo({top:menuEl.offsetTop-140})});
+
+render(); drawBar();
+</script>
+</body>
+</html>
