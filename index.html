@@ -24,7 +24,7 @@ img{max-width:100%;display:block}
 .hide{display:none!important}
 
 /* header */
-.top{background:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 10px;text-align:center}
+.top{position:relative;background:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 10px;text-align:center}
 .top img{height:74px;width:auto;margin:0 auto;object-fit:contain}
 .hero{background:var(--red);color:#fff;padding:12px 16px 14px;text-align:center}
 .hero h1{font-size:19px;font-weight:900;line-height:1.4}
@@ -67,7 +67,7 @@ main{max-width:980px;margin:0 auto;padding:6px 14px 30px}
 .off{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-size:12.5px;font-weight:900;border-radius:999px;padding:2px 10px}
 .card .bd{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:15.5px;font-weight:900;line-height:1.45}
-.en{font-size:11px;font-weight:700;color:var(--muted);direction:ltr;text-align:right;margin-bottom:8px;line-height:1.4}
+.en{font-size:11.5px;font-weight:700;color:var(--muted);unicode-bidi:plaintext;text-align:right;margin-bottom:8px;line-height:1.4}
 .prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:10px}
 .price{border:1.5px solid var(--pill-line);background:var(--pill);border-radius:12px;padding:3px 9px;font-size:16px;font-weight:900;color:var(--red-d);display:inline-flex;align-items:baseline;gap:4px}
 .price small{font-size:11.5px;font-weight:800;color:var(--ink)}
@@ -132,96 +132,130 @@ footer a{color:var(--red);text-decoration:none;font-weight:800}
 .err2{color:#C0392B;font-size:13px;font-weight:800;margin-top:8px;min-height:18px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.tabs{scroll-behavior:auto}}
+
+/* language + social */
+.lang{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:12px;border:1.5px solid var(--red);background:#fff;color:var(--red);
+  font-size:13.5px;font-weight:900;border-radius:999px;padding:4px 13px}
+.lang:active{background:var(--red);color:#fff}
+[dir=ltr] .en{text-align:left}
+[dir=ltr] .sec-h i{background:linear-gradient(to right,var(--red),rgba(228,37,45,0))}
+.social{display:flex;gap:10px;justify-content:center;max-width:980px;margin:12px auto 0;padding:0 14px}
+.social a{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;border:1.5px solid var(--line);background:#fff}
+.social svg{width:24px;height:24px}
+.review{display:flex;align-items:center;gap:12px;max-width:952px;margin:16px 14px 0;padding:13px 14px;border:1.5px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink);background:#fff}
+@media(min-width:980px){.review{margin:16px auto 0}}
+.review .st{font-size:15px;letter-spacing:0;color:#F5B301;flex:none}
+.review .tx{flex:1;min-width:0;line-height:1.5}
+.review b{display:block;font-size:15.5px;font-weight:900}
+.review small{font-size:12.5px;font-weight:700;color:var(--muted)}
+.review .go{font-size:13px;font-weight:900;color:#fff;background:var(--red);border-radius:12px;padding:8px 11px;white-space:nowrap}
+footer .social{margin:4px auto 12px}
 </style>
 </head>
 <body>
 
-<div class="top"><img src="img/logo-ar.png" alt="الأسواق العشرة – Ten Markets" width="1200" height="400"></div>
+<div class="top">
+  <button class="lang" id="langBtn" type="button">English</button>
+  <img id="logoTop" src="img/logo-ar.png" alt="الأسواق العشرة – Ten Markets" width="1200" height="400">
+</div>
 <header class="hero">
-  <h1>الأسواق العشرة · سوبرماركت ومتجر متعدد الأقسام</h1>
-  <p>اليرموك، الشارقة – مقابل الواحة مول</p>
-  <div class="badges"><span>معظم المنتجات من 1 إلى 10 دراهم</span><span>1 درهم = 2 نقطة</span></div>
+  <h1 data-i="heroT"></h1>
+  <p data-i="addr"></p>
+  <div class="badges"><span data-i="b1"></span><span data-i="b2"></span></div>
 </header>
 <div class="quick">
-  <a class="w" id="qWa" href="#" target="_blank" rel="noopener">واتساب</a>
-  <a id="qCall" href="#">اتصال</a>
-  <a href="https://www.google.com/maps/search/?api=1&query=Ten+Markets+Yarmook+Sharjah" target="_blank" rel="noopener">📍 موقعنا</a>
+  <a class="w" id="qWa" href="#" target="_blank" rel="noopener" data-i="wa"></a>
+  <a id="qCall" href="#" data-i="call"></a>
+  <a class="maplink" href="#" target="_blank" rel="noopener" data-i="map"></a>
 </div>
+<div class="social" id="soc1"></div>
 
 <div class="bar">
   <div class="bar-in">
     <nav class="tabs" id="tabs"></nav>
-    <button class="sbtn" id="sbtn" aria-label="بحث">
+    <button class="sbtn" id="sbtn" data-ia="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="#231416" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
     </button>
   </div>
-  <div class="search" id="search"><input id="q" type="search" placeholder="ابحث عن منتج… (عربي أو English)" autocomplete="off"></div>
+  <div class="search" id="search"><input id="q" type="search" data-ip="searchPh" autocomplete="off"></div>
 </div>
 
 <main id="menu"></main>
-<p class="empty" id="empty">ما لقينا منتج بهذا الاسم</p>
+<p class="empty" id="empty" data-i="empty"></p>
 
-<section class="loyal"><div><b>1 = 2</b><p>انضم لنادي الولاء: كل 1 درهم تشتري فيه = 2 نقطة. اسأل عن البطاقة عند الكاشير.</p></div></section>
+<section class="loyal"><div><b>1 = 2</b><p data-i="loyal"></p></div></section>
+<a class="review" id="review" href="#" target="_blank" rel="noopener">
+  <span class="st">★★★★★</span><span class="tx"><b data-i="revT"></b><small data-i="revS"></small></span><span class="go" data-i="revGo"></span>
+</a>
 
 <footer>
-  <img src="img/logo-en.png" alt="Ten Markets" width="1200" height="400">
-  للطلب والاستفسار<br>
-  واتساب: <a href="#" id="fWa" dir="ltr">050 353 8704</a> · هاتف: <a href="tel:065565146" dir="ltr">06 556 5146</a><br>
-  اليرموك، الشارقة – مقابل الواحة مول<br>
-  <small>الأسعار والعروض حسب المتوفر في المحل وقد تتغير.</small>
+  <img id="logoFoot" src="img/logo-en.png" alt="Ten Markets" width="1200" height="400">
+  <div class="social" id="soc2"></div>
+  <span data-i="fOrder"></span><br>
+  <span data-i="wa"></span>: <a href="#" id="fWa" dir="ltr">050 353 8704</a> · <span data-i="phone"></span>: <a href="tel:065565146" dir="ltr">06 556 5146</a><br>
+  <a class="maplink" href="#" target="_blank" rel="noopener" data-i="addr"></a><br>
+  <small data-i="fNote"></small>
 </footer>
 
 <!-- شريط السلة -->
-<button class="cbar hide" id="cbar" aria-label="عرض السلة">
-  <span class="cnt" id="cCnt">0</span><span>عرض السلة وإرسال الطلب</span><span class="tot" id="cTot"></span>
+<button class="cbar hide" id="cbar">
+  <span class="cnt" id="cCnt">0</span><span data-i="cartBar"></span><span class="tot" id="cTot"></span>
 </button>
 
 <!-- نافذة السلة -->
 <div class="ov hide" id="ov">
   <div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT">
-    <div class="sh-top"><h3 id="shT">🛒 سلة الطلب</h3><button class="sh-x" id="oX" aria-label="إغلاق">✕</button></div>
+    <div class="sh-top"><h3 id="shT" data-i="cartT"></h3><button class="sh-x" id="oX" data-ia="close">✕</button></div>
     <div id="cList"></div>
-    <div class="sum"><span>المجموع التقريبي</span><span id="cSum"></span></div>
-    <span class="lbl">نوع الطلب</span>
+    <div class="sum"><span data-i="sum"></span><span id="cSum"></span></div>
+    <span class="lbl" data-i="otype"></span>
     <div class="types" id="types">
-      <button type="button" data-t="delivery"><b>🚚</b>توصيل</button>
-      <button type="button" data-t="pickup"><b>🛍️</b>استلام من المحل</button>
+      <button type="button" data-t="delivery"><b>🚚</b><span data-i="delivery"></span></button>
+      <button type="button" data-t="pickup"><b>🛍️</b><span data-i="pickup"></span></button>
     </div>
     <div id="fPickup" class="hide">
-      <label class="lbl" for="pTime">وقت الاستلام</label>
-      <select id="pTime"><option>بأقرب وقت</option><option>بعد 30 دقيقة</option><option>بعد ساعة</option><option>بعد ساعتين</option></select>
+      <label class="lbl" for="pTime" data-i="pTime"></label>
+      <select id="pTime"></select>
     </div>
     <div id="fLoc">
-      <span class="lbl">موقع التوصيل</span>
-      <button type="button" class="loc" id="locBtn">📍 مشاركة موقعي</button>
-      <p class="tip">نستخدم موقعك عشان يوصل المندوب للمكان الصحيح.</p>
-      <label class="lbl" for="dAddr">تفاصيل العنوان</label>
-      <input id="dAddr" placeholder="المنطقة، الشارع، رقم البناية والشقة">
+      <span class="lbl" data-i="dLoc"></span>
+      <button type="button" class="loc" id="locBtn"></button>
+      <p class="tip" data-i="locTip"></p>
+      <label class="lbl" for="dAddr" data-i="addrL"></label>
+      <input id="dAddr" data-ip="addrPh">
     </div>
-    <label class="lbl" for="cName">الاسم</label>
-    <input id="cName" autocomplete="name" placeholder="اسمك">
-    <label class="lbl" for="cPay">طريقة الدفع</label>
-    <select id="cPay"><option>كاش عند الاستلام</option><option>بطاقة عند الاستلام</option></select>
-    <label class="lbl" for="cNote">ملاحظات (اختياري)</label>
-    <textarea id="cNote" placeholder="مثال: الطماطم تكون حمراء، الدجاج مقطع…"></textarea>
+    <label class="lbl" for="cName" data-i="name"></label>
+    <input id="cName" autocomplete="name" data-ip="namePh">
+    <label class="lbl" for="cPay" data-i="pay"></label>
+    <select id="cPay"></select>
+    <label class="lbl" for="cNote" data-i="note"></label>
+    <textarea id="cNote" data-ip="notePh"></textarea>
     <p class="err2" id="oErr"></p>
     <button class="send" id="oSend"></button>
-    <button class="clear" id="cClear">تفريغ السلة</button>
+    <button class="clear" id="cClear" data-i="clear"></button>
   </div>
 </div>
 
 <script>/* ===================== إعدادات الأسواق العشرة =====================
-   WHATSAPP: بدون صفر البداية ومع مفتاح الدولة 971
-   CALL: رقم الاتصال كما يُكتب في الجوال
+   WHATSAPP: بدون صفر البداية ومع مفتاح الدولة 971 · CALL: رقم الاتصال
+   روابط السوشيال ميديا والخريطة وتقييم جوجل في LINKS
    ===================================================================== */
 window.CONFIG = { WHATSAPP:"971503538704", CALL:"065565146" };
+window.LINKS = {
+  instagram:"https://www.instagram.com/tenmarket.uae",
+  tiktok:"https://www.tiktok.com/@ten.markets",
+  facebook:"https://www.facebook.com/share/1BHkdwZK3e/",
+  map:"https://maps.app.goo.gl/hnqQWFLxVgHaHe8j7",
+  review:"https://search.google.com/local/writereview?placeid=ChIJ9QXadLG5ij4RdqfOVKMLx24"
+};
 </script>
 <script>/* ===================== المنتجات =====================
    n: الاسم بالعربي · e: الاسم بالإنجليزي · p: السعر الحالي · old: السعر قبل العرض
-   u: الوحدة (كيلو، حبة، علبة…) · img: اسم الصورة في مجلد img
+   u: الوحدة (كيلو، حبة، علبة، سيت، زوج) · img: اسم الصورة في مجلد img
+   t / te: اسم القسم بالعربي / بالإنجليزي
    ===================================================== */
 window.MENU = [
- {id:"veg", t:"خضار وفواكه", items:[
+ {id:"veg", t:"خضار وفواكه", te:"Fruits & Vegetables", items:[
   {n:"خيار", e:"Cucumber", p:2.25, old:4, u:"كيلو", img:"cucumber"},
   {n:"بطاطس", e:"Potato", p:2.25, old:6, u:"كيلو", img:"potato"},
   {n:"طماطم", e:"Tomato", p:2.99, old:6, u:"كيلو", img:"tomato"},
@@ -233,7 +267,7 @@ window.MENU = [
   {n:"تفاح أحمر", e:"Apple Red", p:5.49, old:9, u:"كيلو", img:"apple"},
   {n:"ساندرا", e:"Sandra", p:7.99, old:11, u:"علبة", img:"sandra"},
  ]},
- {id:"fish", t:"الأسماك", items:[
+ {id:"fish", t:"الأسماك", te:"Fish", items:[
   {n:"نيسر", e:"Naisar", p:4.49, old:9, u:"كيلو", img:"naisar"},
   {n:"سردين", e:"Sardine", p:7.99, old:12, u:"كيلو", img:"sardine"},
   {n:"بلطي", e:"Tilapia", p:8.99, old:12, u:"كيلو", img:"tilapia"},
@@ -241,7 +275,7 @@ window.MENU = [
   {n:"مكرونة", e:"Macarona", p:7.99, old:13, u:"كيلو", img:"macarona"},
   {n:"نقرور", e:"Nagroor", p:10.99, old:14, u:"كيلو", img:"nagroor"},
  ]},
- {id:"meat", t:"اللحوم والدجاج", items:[
+ {id:"meat", t:"اللحوم والدجاج", te:"Meat & Chicken", items:[
   {n:"ربع دجاج (فخذ)", e:"Chicken Leg Quarter", p:10.99, old:15, u:"كيلو", img:"leg-quarter"},
   {n:"دبابيس دجاج", e:"Chicken Drumstick", p:10.99, old:14, u:"كيلو", img:"drumstick"},
   {n:"صدر دجاج", e:"Chicken Breast 400g", p:5.99, old:9, u:"400 غ", img:"chicken-breast"},
@@ -252,7 +286,7 @@ window.MENU = [
   {n:"لحم بقر باكستاني بدون عظم", e:"Fresh Pak Beef Boneless", p:35.49, old:40, u:"كيلو", img:"beef-boneless"},
   {n:"لحم بقر باكستاني بالعظم", e:"Pak Beef With Bone", p:25.99, old:29, u:"كيلو", img:"beef-bone"},
  ]},
- {id:"grocery", t:"المواد الغذائية", items:[
+ {id:"grocery", t:"المواد الغذائية", te:"Grocery", items:[
   {n:"تونة جولد فالي 3×185غ", e:"Gold Valley Tuna Flakes", p:6.99, old:10, u:"سيت", img:"tuna"},
   {n:"نورين حمص / فول / ذرة 3×400غ", e:"Nureen Chickpeas, Foul, Corn", p:5.75, old:10, u:"سيت", img:"chickpeas"},
   {n:"فول مدمس كاليفورنيا جاردن 450غ", e:"California Garden Fava Beans", p:1.49, old:3, u:"حبة", img:"fava"},
@@ -265,14 +299,14 @@ window.MENU = [
   {n:"كيك بيك تايم 6×37غ", e:"Bake Time Cake Slices", p:4.49, old:8, u:"سيت", img:"cake"},
   {n:"شوكولاتة كنافة شوكو بالاس 100غ", e:"Choco Palace Kunafa Chocolate", p:0.99, old:11, u:"حبة", img:"kunafa-choco"},
  ]},
- {id:"frozen", t:"المجمدات", items:[
+ {id:"frozen", t:"المجمدات", te:"Frozen", items:[
   {n:"أجنحة دجاج ساديا 900غ", e:"Sadia Chicken Wings", p:7.99, old:12, u:"حبة", img:"wings"},
   {n:"سمان مجمد 600غ", e:"Frozen Quail", p:17.99, old:22, u:"حبة", img:"quail"},
   {n:"دجاج كامل عروسة 1.2 كيلو", e:"Urussa Frozen Chicken", p:17.49, old:25, u:"حبة", img:"frozen-chicken"},
   {n:"بطاطس مستر جون 2.5 كيلو", e:"Mr John French Fries", p:12.99, old:19, u:"حبة", img:"fries"},
   {n:"نقانق دجاج بيرديكس 340غ", e:"Perdix Chicken Franks", p:2.99, old:5, u:"حبة", img:"franks"},
  ]},
- {id:"nuts", t:"المكسرات والتمور", items:[
+ {id:"nuts", t:"المكسرات والتمور", te:"Nuts & Dates", items:[
   {n:"لوز 500غ", e:"Almond Plain", p:20.50, old:24, u:"حبة", img:"almond"},
   {n:"مكسرات مشكلة محمصة 500غ", e:"Sonas Mixed Nuts Roasted", p:18.50, old:21, u:"حبة", img:"mixed-nuts"},
   {n:"فستق محمص 500غ", e:"Pistachio Roasted Ahmed Agai", p:27.99, old:32, u:"حبة", img:"pistachio"},
@@ -282,7 +316,7 @@ window.MENU = [
   {n:"ماش 500غ", e:"Moong Whole", p:3.75, old:5, u:"حبة", img:"moong"},
   {n:"لوبيا 500غ", e:"Black Eye Beans", p:3.75, old:5, u:"حبة", img:"black-eye"},
  ]},
- {id:"watches", t:"الساعات", items:[
+ {id:"watches", t:"الساعات", te:"Watches", items:[
   {n:"ساعة بينمي ضد الماء", e:"Binmi Water Proof Watch", p:19.99, old:30, u:"حبة", img:"w-binmi"},
   {n:"ساعة DC", e:"DC Watch", p:9.99, old:20, u:"حبة", img:"w-dc"},
   {n:"ساعة باترول", e:"Patrol Watch", p:89.99, old:125, u:"حبة", img:"w-patrol"},
@@ -295,19 +329,69 @@ window.MENU = [
 ];
 </script>
 <script>
+/* ===================== النصوص بالعربي والإنجليزي ===================== */
+const T={
+ ar:{heroT:"الأسواق العشرة · سوبرماركت ومتجر متعدد الأقسام",addr:"اليرموك، الشارقة – مقابل الواحة مول",b1:"معظم المنتجات من 1 إلى 10 دراهم",b2:"1 درهم = 2 نقطة",
+  wa:"واتساب",call:"اتصال",phone:"هاتف",map:"📍 موقعنا",search:"بحث",searchPh:"ابحث عن منتج… (عربي أو English)",empty:"ما لقينا منتج بهذا الاسم",
+  loyal:"انضم لنادي الولاء: كل 1 درهم تشتري فيه = 2 نقطة. اسأل عن البطاقة عند الكاشير.",
+  revT:"قيّمنا على جوجل",revS:"رأيك يهمنا ويساعدنا نخدمك أفضل",revGo:"اكتب تقييم",
+  fOrder:"للطلب والاستفسار",fNote:"الأسعار والعروض حسب المتوفر في المحل وقد تتغير.",
+  add:"أضف",aed:"درهم",off:"خصم",plus:"زيادة",minus:"نقص",close:"إغلاق",
+  cartBar:"عرض السلة وإرسال الطلب",cartT:"🛒 سلة الطلب",sum:"المجموع التقريبي",otype:"نوع الطلب",delivery:"توصيل",pickup:"استلام من المحل",
+  pTime:"وقت الاستلام",pTimes:["بأقرب وقت","بعد 30 دقيقة","بعد ساعة","بعد ساعتين"],
+  dLoc:"موقع التوصيل",locBtn:"📍 مشاركة موقعي",locBusy:"جاري تحديد موقعك…",locOk:"✓ تم تحديد موقعك",locTip:"نستخدم موقعك عشان يوصل المندوب للمكان الصحيح.",
+  addrL:"تفاصيل العنوان",addrPh:"المنطقة، الشارع، رقم البناية والشقة",name:"الاسم",namePh:"اسمك",
+  pay:"طريقة الدفع",pays:["كاش عند الاستلام","بطاقة عند الاستلام"],note:"ملاحظات (اختياري)",notePh:"مثال: الطماطم تكون حمراء، الدجاج مقطع…",
+  send:"أرسل الطلب عبر واتساب",clear:"تفريغ السلة",clearQ:"تفريغ السلة؟",
+  eName:"اكتب اسمك لو سمحت",eAddr:"للتوصيل شارك موقعك أو اكتب العنوان",eGeo:"جهازك ما يدعم تحديد الموقع",eDeny:"لازم تسمح للمتصفح بالوصول لموقعك من الإعدادات",eFail:"ما قدرنا نحدد موقعك، اكتب العنوان بالتفصيل",
+  waHi:"السلام عليكم، عندي استفسار",mHead:"السلام عليكم، طلب جديد من موقع الأسواق العشرة 🛒",mType:{delivery:"🚚 توصيل",pickup:"🛍️ استلام من المحل"},
+  mSum:"💰 المجموع التقريبي",mPay:"💳 الدفع",mName:"👤 الاسم",mTime:"⏰ وقت الاستلام",mLoc:"📍 الموقع",mAddr:"🏠 العنوان",mNote:"📝 ملاحظات",
+  lang:"English",units:{}},
+ en:{heroT:"Ten Markets · Supermarket & Department Store",addr:"Yarmook, Sharjah – Opp. Oasis Mall",b1:"Most items from 1 to 10 AED",b2:"1 AED = 2 Points",
+  wa:"WhatsApp",call:"Call",phone:"Phone",map:"📍 Location",search:"Search",searchPh:"Search for a product… (English or عربي)",empty:"No products found",
+  loyal:"Join our Loyalty Club: every 1 AED you spend = 2 points. Ask for your card at the cashier.",
+  revT:"Rate us on Google",revS:"Your feedback helps us serve you better",revGo:"Write a review",
+  fOrder:"Orders & enquiries",fNote:"Prices and offers are subject to in-store availability and may change.",
+  add:"Add",aed:"AED",off:"OFF",plus:"Increase",minus:"Decrease",close:"Close",
+  cartBar:"View cart & send order",cartT:"🛒 Your Cart",sum:"Estimated total",otype:"Order type",delivery:"Delivery",pickup:"Store pickup",
+  pTime:"Pickup time",pTimes:["As soon as possible","In 30 minutes","In 1 hour","In 2 hours"],
+  dLoc:"Delivery location",locBtn:"📍 Share my location",locBusy:"Getting your location…",locOk:"✓ Location shared",locTip:"We use your location so the driver reaches the right place.",
+  addrL:"Address details",addrPh:"Area, street, building and flat number",name:"Name",namePh:"Your name",
+  pay:"Payment method",pays:["Cash on delivery","Card on delivery"],note:"Notes (optional)",notePh:"e.g. ripe red tomatoes, chicken cut into pieces…",
+  send:"Send order via WhatsApp",clear:"Empty cart",clearQ:"Empty the cart?",
+  eName:"Please enter your name",eAddr:"For delivery, share your location or type your address",eGeo:"Your device doesn't support location",eDeny:"Please allow location access in your browser settings",eFail:"Couldn't get your location, please type your address",
+  waHi:"Hello, I have an enquiry",mHead:"Hello, new order from Ten Markets website 🛒",mType:{delivery:"🚚 Delivery",pickup:"🛍️ Store pickup"},
+  mSum:"💰 Estimated total",mPay:"💳 Payment",mName:"👤 Name",mTime:"⏰ Pickup time",mLoc:"📍 Location",mAddr:"🏠 Address",mNote:"📝 Notes",
+  lang:"عربي",units:{"كيلو":"kg","حبة":"pc","علبة":"box","سيت":"set","زوج":"pair","400 غ":"400g"}}
+};
+let LANG='ar'; try{LANG=localStorage.getItem('tm_lang')||(/^ar/i.test(navigator.language||'ar')?'ar':'en')}catch(e){}
+if(!T[LANG]) LANG='ar';
+const t=k=>T[LANG][k];
+const unit=u=>u?(t('units')[u]||u):'';
+const nm=it=>LANG==='en'?(it.e||it.n):it.n;
+const nm2=it=>LANG==='en'?it.n:(it.e||'');
+
 const {WHATSAPP,CALL}=CONFIG;
 const ICON_WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
-const ICON_CALL='<svg viewBox="0 0 24 24" fill="none" stroke="#231416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
 const ICON_CART='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>';
+const SOC=[
+ ['instagram','Instagram','<svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg>'],
+ ['tiktok','TikTok','<svg viewBox="0 0 24 24" fill="#111"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>'],
+ ['facebook','Facebook','<svg viewBox="0 0 24 24" fill="#1877F2"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.6V14h2.8v8z"/></svg>'],
+ ['map','Google Maps','<svg viewBox="0 0 24 24" fill="#E4252D"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'],
+];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=v=>(Math.round(v*100)/100).toFixed(2);
 const imgUrl=v=>v?(/[\/.]/.test(v)?v:'img/'+v+'.jpg'):'img/icon.png';
+const waLink=m=>`https://wa.me/${WHATSAPP}${m?`?text=${encodeURIComponent(m)}`:''}`;
 
-const waLink=t=>`https://wa.me/${WHATSAPP}${t?`?text=${encodeURIComponent(t)}`:''}`;
-$('qWa').href=$('fWa').href=waLink('السلام عليكم، عندي استفسار');
 $('qCall').href='tel:'+CALL;
+document.querySelectorAll('.maplink').forEach(a=>a.href=LINKS.map);
+$('review').href=LINKS.review;
+const socHtml=SOC.map(([k,label,svg])=>`<a href="${esc(LINKS[k])}" target="_blank" rel="noopener" aria-label="${label}">${svg}</a>`).join('');
+$('soc1').innerHTML=$('soc2').innerHTML=socHtml;
 
 /* ===== عرض المنتجات ===== */
 const ITEMS={};
@@ -315,45 +399,65 @@ const menuEl=$('menu'), tabsEl=$('tabs');
 MENU.forEach(sec=>sec.items.forEach((it,i)=>{it.k=sec.id+'-'+i;ITEMS[it.k]=it}));
 function ctrl(it){
   const q=cart[it.k]||0;
-  return q?`<div class="step"><button type="button" data-a="plus" data-k="${it.k}" aria-label="زيادة">+</button><span>${q}</span><button type="button" data-a="minus" data-k="${it.k}" aria-label="نقص">−</button></div>`
-          :`<button type="button" class="add" data-a="plus" data-k="${it.k}">${ICON_CART}<span>أضف</span></button>`;
+  return q?`<div class="step"><button type="button" data-a="plus" data-k="${it.k}" aria-label="${t('plus')}">+</button><span>${q}</span><button type="button" data-a="minus" data-k="${it.k}" aria-label="${t('minus')}">−</button></div>`
+          :`<button type="button" class="add" data-a="plus" data-k="${it.k}">${ICON_CART}<span>${t('add')}</span></button>`;
 }
 function render(){
-  menuEl.innerHTML=MENU.map(sec=>`<section class="sec" id="${sec.id}"><div class="sec-h"><h2>${esc(sec.t)}</h2><i></i></div>
-    ${sec.note?`<p class="note">${esc(sec.note)}</p>`:''}<div class="grid">${sec.items.map(it=>{
+  io.disconnect();
+  menuEl.innerHTML=MENU.map(sec=>`<section class="sec" id="${sec.id}"><div class="sec-h"><h2>${esc(LANG==='en'?sec.te||sec.t:sec.t)}</h2><i></i></div>
+    <div class="grid">${sec.items.map(it=>{
       const pct=it.old?Math.round((1-it.p/it.old)*100):0;
-      return `<article class="card" data-name="${esc(it.n+' '+(it.e||''))}">${pct>=5?`<span class="off">خصم ${pct}%</span>`:''}
-        <div class="ph"><img src="${esc(imgUrl(it.img))}" alt="${esc(it.n)}" loading="lazy" width="560" height="448"></div>
-        <div class="bd"><h3>${esc(it.n)}</h3><p class="en">${esc(it.e||'')}</p>
-        <div class="prices"><span class="price">${money(it.p)} <small>درهم${it.u?' / '+esc(it.u):''}</small></span>${it.old?`<span class="was">${money(it.old)}</span>`:''}</div>
+      return `<article class="card" data-name="${esc(it.n+' '+(it.e||''))}">${pct>=5?`<span class="off">${LANG==='en'?pct+'% '+t('off'):t('off')+' '+pct+'%'}</span>`:''}
+        <div class="ph"><img src="${esc(imgUrl(it.img))}" alt="${esc(nm(it))}" loading="lazy" width="560" height="448"></div>
+        <div class="bd"><h3>${esc(nm(it))}</h3><p class="en">${esc(nm2(it))}</p>
+        <div class="prices"><span class="price">${money(it.p)} <small>${t('aed')}${it.u?' / '+esc(unit(it.u)):''}</small></span>${it.old?`<span class="was">${money(it.old)}</span>`:''}</div>
         <div class="acts" id="a-${it.k}">${ctrl(it)}</div></div></article>`}).join('')}</div></section>`).join('');
-  tabsEl.innerHTML=MENU.map((s,i)=>`<button class="tab${i?'':' on'}" data-id="${s.id}">${esc(s.t)}</button>`).join('');
+  tabsEl.innerHTML=MENU.map((s,i)=>`<button class="tab${i?'':' on'}" data-id="${s.id}">${esc(LANG==='en'?s.te||s.t:s.t)}</button>`).join('');
   document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+  if(q.value) filter(q.value);
 }
+
+/* ===== اللغة ===== */
+function applyLang(){
+  const h=document.documentElement; h.lang=LANG; h.dir=LANG==='ar'?'rtl':'ltr';
+  document.title=LANG==='ar'?'الأسواق العشرة | Ten Markets – اطلب عبر واتساب':'Ten Markets | الأسواق العشرة – Order on WhatsApp';
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  document.querySelectorAll('[data-ip]').forEach(el=>el.placeholder=t(el.dataset.ip));
+  document.querySelectorAll('[data-ia]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ia)));
+  $('langBtn').textContent=t('lang');
+  $('logoTop').src=LANG==='ar'?'img/logo-ar.png':'img/logo-en.png';
+  $('logoFoot').src=LANG==='ar'?'img/logo-en.png':'img/logo-ar.png';
+  $('qWa').href=$('fWa').href=waLink(t('waHi'));
+  const opts=(el,arr)=>{const i=el.selectedIndex;el.innerHTML=arr.map(x=>`<option>${esc(x)}</option>`).join('');el.selectedIndex=Math.max(0,i)};
+  opts($('pTime'),t('pTimes')); opts($('cPay'),t('pays'));
+  $('oSend').innerHTML=ICON_WA+'<span>'+esc(t('send'))+'</span>';
+  drawLocBtn(); render(); drawBar(); if(!$('ov').classList.contains('hide')) drawCart();
+}
+$('langBtn').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('tm_lang',LANG)}catch(e){};applyLang()};
 
 /* ===== السلة ===== */
 let cart={};
 try{cart=JSON.parse(localStorage.getItem('tm_cart')||'{}')}catch(e){}
 for(const k in cart) if(!ITEMS[k]) delete cart[k];
-function setQty(k,q){
-  q=Math.max(0,Math.min(99,q)); if(q) cart[k]=q; else delete cart[k];
+function setQty(k,n){
+  n=Math.max(0,Math.min(99,n)); if(n) cart[k]=n; else delete cart[k];
   try{localStorage.setItem('tm_cart',JSON.stringify(cart))}catch(e){}
-  const box=$('a-'+k); if(box) box.firstElementChild.outerHTML=ctrl(ITEMS[k]);
+  const box=$('a-'+k); if(box) box.innerHTML=ctrl(ITEMS[k]);
   drawBar(); if(!$('ov').classList.contains('hide')) drawCart();
 }
 const cartKeys=()=>Object.keys(cart);
 const total=()=>cartKeys().reduce((s,k)=>s+ITEMS[k].p*cart[k],0);
 function drawBar(){
   const n=cartKeys().reduce((s,k)=>s+cart[k],0);
-  $('cbar').classList.toggle('hide',!n); $('cCnt').textContent=n; $('cTot').textContent=money(total())+' درهم';
+  $('cbar').classList.toggle('hide',!n); $('cCnt').textContent=n; $('cTot').textContent=money(total())+' '+t('aed');
 }
 function drawCart(){
   const ks=cartKeys();
   if(!ks.length){closeOv();return}
   $('cList').innerHTML=ks.map(k=>{const it=ITEMS[k];return `<div class="ci"><img src="${esc(imgUrl(it.img))}" alt="">
-    <div class="nm"><h4>${esc(it.n)}</h4><p>${cart[k]} × ${money(it.p)} = ${money(it.p*cart[k])} درهم</p></div>
-    <div class="step"><button type="button" data-a="plus" data-k="${k}" aria-label="زيادة">+</button><span>${cart[k]}</span><button type="button" data-a="minus" data-k="${k}" aria-label="نقص">−</button></div></div>`}).join('');
-  $('cSum').textContent=money(total())+' درهم';
+    <div class="nm"><h4>${esc(nm(it))}</h4><p>${cart[k]} × ${money(it.p)} = ${money(it.p*cart[k])} ${t('aed')}</p></div>
+    <div class="step"><button type="button" data-a="plus" data-k="${k}" aria-label="${t('plus')}">+</button><span>${cart[k]}</span><button type="button" data-a="minus" data-k="${k}" aria-label="${t('minus')}">−</button></div></div>`}).join('');
+  $('cSum').textContent=money(total())+' '+t('aed');
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'); if(!b) return;
@@ -361,48 +465,47 @@ document.addEventListener('click',e=>{
 });
 
 /* ===== إرسال الطلب ===== */
-let otype='delivery', myLoc=null;
-const TYPES={delivery:'🚚 توصيل',pickup:'🛍️ استلام من المحل'};
-function setType(t){otype=t;
-  $('types').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  $('fPickup').classList.toggle('hide',t!=='pickup'); $('fLoc').classList.toggle('hide',t!=='delivery');
-  $('oSend').innerHTML=ICON_WA+'<span>أرسل الطلب عبر واتساب</span>';
+let otype='delivery', myLoc=null, locBusy=false;
+function setType(v){otype=v;
+  $('types').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===v));
+  $('fPickup').classList.toggle('hide',v!=='pickup'); $('fLoc').classList.toggle('hide',v!=='delivery');
 }
+function drawLocBtn(){const b=$('locBtn');b.classList.toggle('ok',!!myLoc);b.textContent=myLoc?t('locOk'):locBusy?t('locBusy'):t('locBtn')}
 function openOv(){ $('oErr').textContent='';
-  try{$('cName').value=localStorage.getItem('tm_name')||'';$('dAddr').value=localStorage.getItem('tm_addr')||''}catch(e){}
+  try{if(!$('cName').value)$('cName').value=localStorage.getItem('tm_name')||'';if(!$('dAddr').value)$('dAddr').value=localStorage.getItem('tm_addr')||''}catch(e){}
   setType(otype); drawCart(); $('ov').classList.remove('hide'); }
 const closeOv=()=>$('ov').classList.add('hide');
 $('cbar').onclick=openOv; $('oX').onclick=closeOv;
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
 $('types').onclick=e=>{const b=e.target.closest('button');if(b)setType(b.dataset.t)};
-$('cClear').onclick=()=>{if(confirm('تفريغ السلة؟')){cartKeys().forEach(k=>setQty(k,0))}};
+$('cClear').onclick=()=>{if(confirm(t('clearQ'))){cartKeys().forEach(k=>setQty(k,0))}};
 $('locBtn').onclick=()=>{
-  if(!navigator.geolocation){$('oErr').textContent='جهازك ما يدعم تحديد الموقع';return}
-  $('locBtn').textContent='جاري تحديد موقعك…';$('oErr').textContent='';
-  navigator.geolocation.getCurrentPosition(p=>{myLoc={lat:p.coords.latitude,lng:p.coords.longitude};$('locBtn').classList.add('ok');$('locBtn').textContent='✓ تم تحديد موقعك'},
-    err=>{$('locBtn').classList.remove('ok');$('locBtn').textContent='📍 مشاركة موقعي';
-      $('oErr').textContent=err.code===1?'لازم تسمح للمتصفح بالوصول لموقعك من الإعدادات':'ما قدرنا نحدد موقعك، اكتب العنوان بالتفصيل'},
+  if(!navigator.geolocation){$('oErr').textContent=t('eGeo');return}
+  locBusy=true;drawLocBtn();$('oErr').textContent='';
+  navigator.geolocation.getCurrentPosition(p=>{locBusy=false;myLoc={lat:p.coords.latitude,lng:p.coords.longitude};drawLocBtn()},
+    err=>{locBusy=false;drawLocBtn();$('oErr').textContent=err.code===1?t('eDeny'):t('eFail')},
     {enableHighAccuracy:true,timeout:15000,maximumAge:30000});
 };
 $('oSend').onclick=()=>{
   const name=$('cName').value.trim(), addr=$('dAddr').value.trim(), note=$('cNote').value.trim();
-  if(!name){$('oErr').textContent='اكتب اسمك لو سمحت';return}
-  if(otype==='delivery'&&!myLoc&&!addr){$('oErr').textContent='للتوصيل شارك موقعك أو اكتب العنوان';return}
+  if(!name){$('oErr').textContent=t('eName');return}
+  if(otype==='delivery'&&!myLoc&&!addr){$('oErr').textContent=t('eAddr');return}
   try{localStorage.setItem('tm_name',name);if(addr)localStorage.setItem('tm_addr',addr)}catch(e){}
-  let m=`السلام عليكم، طلب جديد من موقع الأسواق العشرة 🛒\n\n${TYPES[otype]}\n`;
-  cartKeys().forEach((k,i)=>{const it=ITEMS[k];m+=`\n${i+1}. ${it.n} — ${cart[k]} ${it.u||''} × ${money(it.p)} = ${money(it.p*cart[k])} درهم`});
-  m+=`\n\n💰 المجموع التقريبي: ${money(total())} درهم\n💳 الدفع: ${$('cPay').value}\n👤 الاسم: ${name}`;
-  if(otype==='pickup') m+=`\n⏰ وقت الاستلام: ${$('pTime').value}`;
-  if(otype==='delivery'){ if(myLoc) m+=`\n📍 الموقع: https://maps.google.com/?q=${myLoc.lat.toFixed(6)},${myLoc.lng.toFixed(6)}`; if(addr) m+=`\n🏠 العنوان: ${addr}`; }
-  if(note) m+=`\n📝 ملاحظات: ${note}`;
+  let m=`${t('mHead')}\n\n${t('mType')[otype]}\n`;
+  cartKeys().forEach((k,i)=>{const it=ITEMS[k];
+    m+=`\n${i+1}. ${it.n}${it.e?' / '+it.e:''} — ${cart[k]} ${unit(it.u)} × ${money(it.p)} = ${money(it.p*cart[k])} ${t('aed')}`});
+  m+=`\n\n${t('mSum')}: ${money(total())} ${t('aed')}\n${t('mPay')}: ${$('cPay').value}\n${t('mName')}: ${name}`;
+  if(otype==='pickup') m+=`\n${t('mTime')}: ${$('pTime').value}`;
+  if(otype==='delivery'){ if(myLoc) m+=`\n${t('mLoc')}: https://maps.google.com/?q=${myLoc.lat.toFixed(6)},${myLoc.lng.toFixed(6)}`; if(addr) m+=`\n${t('mAddr')}: ${addr}`; }
+  if(note) m+=`\n${t('mNote')}: ${note}`;
   window.open(waLink(m),'_blank');
 };
 
 /* ===== التبويبات والبحث ===== */
-tabsEl.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
-  $(t.dataset.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
-const setOn=id=>tabsEl.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.id===id;if(on&&!t.classList.contains('on'))t.scrollIntoView({inline:'center',block:'nearest'});t.classList.toggle('on',on)});
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
+  $(b.dataset.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+const setOn=id=>tabsEl.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.id===id;if(on&&!b.classList.contains('on'))b.scrollIntoView({inline:'center',block:'nearest'});b.classList.toggle('on',on)});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)setOn(en.target.id)}),{rootMargin:'-120px 0px -70% 0px'});
 const sb=$('search'),q=$('q'),empty=$('empty');
 $('sbtn').onclick=()=>{sb.classList.toggle('show');if(sb.classList.contains('show'))q.focus();else{q.value='';filter('')}};
@@ -414,7 +517,7 @@ function filter(v){v=norm(v.trim());let any=false;
   empty.style.display=any?'none':'block';}
 q.addEventListener('input',()=>{filter(q.value);window.scrollTo({top:menuEl.offsetTop-140})});
 
-render(); drawBar();
+applyLang();
 </script>
 </body>
 </html>
