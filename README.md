@@ -11,3 +11,8 @@
 - قاعدة البيانات: Supabase، جداول `tm_customers` و`tm_tx` ودوال `tm_*` (كلها تبدأ بـ tm_).
 - تغيير كلمة مرور الكاشير من SQL Editor في Supabase:
   `update public.tm_secret set pass_hash = extensions.crypt('كلمة_جديدة', extensions.gen_salt('bf')) where id = 1;`
+
+## لوحة التحكم
+- `admin.html`: المنتجات والأقسام والصور، وإعدادات الموقع (الأسماء، العنوان، الأرقام، الروابط، التوصيل/الاستلام)، والنقاط والزبائن، وكلمة مرور الكاشير.
+- الدخول بإيميل مسجل في جدول `tm_admins` (نفس حسابات لوحات تنوركو).
+- الموقع يقرأ البيانات من Supabase (`tm_settings`, `tm_sections`, `tm_products`)، وإذا تعذر الاتصال يعرض القائمة المحفوظة داخل `index.html`.
