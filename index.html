@@ -377,6 +377,7 @@ const T={
   lang:"عربي",units:{"كيلو":"kg","حبة":"pc","علبة":"box","سيت":"set","زوج":"pair","400 غ":"400g"}}
 };
 let LANG='ar'; try{LANG=localStorage.getItem('tm_lang')||(/^ar/i.test(navigator.language||'ar')?'ar':'en')}catch(e){}
+try{const ql=new URLSearchParams(location.search).get('lang');if(ql==='ar'||ql==='en')LANG=ql}catch(e){}
 if(!T[LANG]) LANG='ar';
 const t=k=>T[LANG][k];
 const unit=u=>u?(t('units')[u]||u):'';
