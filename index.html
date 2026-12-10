@@ -150,6 +150,12 @@ footer a{color:var(--red);text-decoration:none;font-weight:800}
 .review small{font-size:12.5px;font-weight:700;color:var(--muted)}
 .review .go{font-size:13px;font-weight:900;color:#fff;background:var(--red);border-radius:12px;padding:8px 11px;white-space:nowrap}
 footer .social{margin:4px auto 12px}
+.bal{display:flex;gap:8px;margin-top:10px}
+.bal input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:800;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;outline:none;text-align:center}
+.bal input:focus{border-color:var(--red)}
+.bal button{flex:none;border:0;background:var(--ink);color:#fff;font-size:15px;font-weight:900;border-radius:14px;padding:0 16px}
+.balRes{font-size:15px;font-weight:900;text-align:center;margin-top:8px;min-height:22px}
+.balRes b{color:var(--red-d);font-size:22px}
 </style>
 </head>
 <body>
@@ -183,7 +189,10 @@ footer .social{margin:4px auto 12px}
 <main id="menu"></main>
 <p class="empty" id="empty" data-i="empty"></p>
 
-<section class="loyal"><div><b>1 = 2</b><p data-i="loyal"></p></div></section>
+<section class="loyal" id="points"><div><b>1 = 2</b><p data-i="loyal"></p></div>
+  <form class="bal" id="balForm"><input id="balPhone" type="tel" inputmode="tel" autocomplete="tel" data-ip="balPh"><button type="submit" data-i="balBtn"></button></form>
+  <p class="balRes" id="balRes" aria-live="polite"></p>
+</section>
 <a class="review" id="review" href="#" target="_blank" rel="noopener">
   <span class="st">★★★★★</span><span class="tx"><b data-i="revT"></b><small data-i="revS"></small></span><span class="go" data-i="revGo"></span>
 </a>
@@ -240,7 +249,8 @@ footer .social{margin:4px auto 12px}
    WHATSAPP: بدون صفر البداية ومع مفتاح الدولة 971 · CALL: رقم الاتصال
    روابط السوشيال ميديا والخريطة وتقييم جوجل في LINKS
    ===================================================================== */
-window.CONFIG = { WHATSAPP:"971503538704", CALL:"065565146" };
+window.CONFIG = { WHATSAPP:"971503538704", CALL:"065565146",
+  SB_URL:"https://vfveyjvwckeizylxtbwn.supabase.co", SB_KEY:"sb_publishable_SlvZIUGorW4ukvzJV7JgzQ_S7Q6yss9" };
 window.LINKS = {
   instagram:"https://www.instagram.com/tenmarket.uae",
   tiktok:"https://www.tiktok.com/@ten.markets",
@@ -346,6 +356,7 @@ const T={
   eName:"اكتب اسمك لو سمحت",eAddr:"للتوصيل شارك موقعك أو اكتب العنوان",eGeo:"جهازك ما يدعم تحديد الموقع",eDeny:"لازم تسمح للمتصفح بالوصول لموقعك من الإعدادات",eFail:"ما قدرنا نحدد موقعك، اكتب العنوان بالتفصيل",
   waHi:"السلام عليكم، عندي استفسار",mHead:"السلام عليكم، طلب جديد من موقع الأسواق العشرة 🛒",mType:{delivery:"🚚 توصيل",pickup:"🛍️ استلام من المحل"},
   mSum:"💰 المجموع التقريبي",mPay:"💳 الدفع",mName:"👤 الاسم",mTime:"⏰ وقت الاستلام",mLoc:"📍 الموقع",mAddr:"🏠 العنوان",mNote:"📝 ملاحظات",
+  balPh:"رقم جوالك 05X XXX XXXX",balBtn:"اعرف رصيدك",balWait:"جاري البحث…",balYes:"رصيدك الحالي",pts:"نقطة",balNo:"الرقم غير مسجل بعد. اطلب من الكاشير تسجيل نقاطك عند الشراء.",balBad:"اكتب رقم جوال صحيح",balErr:"تعذر الاتصال، حاول مرة ثانية",
   lang:"English",units:{}},
  en:{heroT:"Ten Markets · Supermarket & Department Store",addr:"Al Nood Area – Companies Camp",b1:"Most items from 1 to 10 AED",b2:"1 AED = 2 Points",
   wa:"WhatsApp",call:"Call",phone:"Phone",map:"📍 Location",search:"Search",searchPh:"Search for a product… (English or عربي)",empty:"No products found",
@@ -362,6 +373,7 @@ const T={
   eName:"Please enter your name",eAddr:"For delivery, share your location or type your address",eGeo:"Your device doesn't support location",eDeny:"Please allow location access in your browser settings",eFail:"Couldn't get your location, please type your address",
   waHi:"Hello, I have an enquiry",mHead:"Hello, new order from Ten Markets website 🛒",mType:{delivery:"🚚 Delivery",pickup:"🛍️ Store pickup"},
   mSum:"💰 Estimated total",mPay:"💳 Payment",mName:"👤 Name",mTime:"⏰ Pickup time",mLoc:"📍 Location",mAddr:"🏠 Address",mNote:"📝 Notes",
+  balPh:"Your mobile 05X XXX XXXX",balBtn:"Check points",balWait:"Checking…",balYes:"Your balance",pts:"points",balNo:"This number is not registered yet. Ask the cashier to add your points when you shop.",balBad:"Please enter a valid mobile number",balErr:"Connection failed, please try again",
   lang:"عربي",units:{"كيلو":"kg","حبة":"pc","علبة":"box","سيت":"set","زوج":"pair","400 غ":"400g"}}
 };
 let LANG='ar'; try{LANG=localStorage.getItem('tm_lang')||(/^ar/i.test(navigator.language||'ar')?'ar':'en')}catch(e){}
@@ -516,6 +528,16 @@ function filter(v){v=norm(v.trim());let any=false;
     sec.style.display=c?'':'none';if(c)any=true;});
   empty.style.display=any?'none':'block';}
 q.addEventListener('input',()=>{filter(q.value);window.scrollTo({top:menuEl.offsetTop-140})});
+
+/* ===== رصيد النقاط ===== */
+$('balForm').onsubmit=async e=>{e.preventDefault();const r=$('balRes');
+  const d=$('balPhone').value.replace(/\D/g,'');if(d.length<9){r.textContent=t('balBad');return}
+  r.textContent=t('balWait');
+  try{const x=await fetch(`${CONFIG.SB_URL}/rest/v1/rpc/tm_balance`,{method:'POST',headers:{apikey:CONFIG.SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_phone:d})});
+    if(!x.ok){r.textContent=x.status===400?t('balBad'):t('balErr');return}
+    const j=await x.json();
+    r.innerHTML=j.points==null?esc(t('balNo')):`${esc(t('balYes'))}: <b>${j.points}</b> ${esc(t('pts'))}`;
+  }catch(err){r.textContent=t('balErr')}};
 
 applyLang();
 </script>

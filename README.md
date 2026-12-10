@@ -4,3 +4,10 @@
 
 - تعديل المنتجات والأسعار: قائمة `MENU` داخل `index.html` (p = السعر، old = السعر قبل العرض، u = الوحدة، img = اسم الصورة في مجلد img).
 - تغيير رقم الواتساب أو الاتصال: `window.CONFIG` داخل `index.html`.
+
+## نقاط الولاء (1 درهم = 2 نقطة)
+- صفحة الكاشير: `points.html` (غير مربوطة من الموقع، الدخول بكلمة مرور الكاشير).
+- الزبون يعرف رصيده من قسم "اعرف رصيدك" في الصفحة الرئيسية.
+- قاعدة البيانات: Supabase، جداول `tm_customers` و`tm_tx` ودوال `tm_*` (كلها تبدأ بـ tm_).
+- تغيير كلمة مرور الكاشير من SQL Editor في Supabase:
+  `update public.tm_secret set pass_hash = extensions.crypt('كلمة_جديدة', extensions.gen_salt('bf')) where id = 1;`
